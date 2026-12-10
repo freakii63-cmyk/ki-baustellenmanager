@@ -1,0 +1,37 @@
+name: KI-Baustellenmanager veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Abhängigkeiten installieren
+        run: cd artifacts/baustellen-ladeliste && npm install
+      - name: Website bauen
+        run: cd artifacts/baustellen-ladeliste && PORT=4173 BASE_PATH=/ki-baustellenmanager/ npm run build
+      - name: Ergebnis bereitstellen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: artifacts/baustellen-ladeliste/dist/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
