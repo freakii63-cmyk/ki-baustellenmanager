@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
       - name: Abhängigkeiten installieren
-        run: npm install
+        run: pnpm install
       - name: Website bauen
         run: cd artifacts/baustellen-ladeliste && PORT=4173 BASE_PATH=/ki-baustellenmanager/ npm run build
       - name: Ergebnis bereitstellen
